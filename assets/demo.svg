@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" role="img" aria-label="vpsbench terminal demo">
+  <rect width="760" height="410" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <rect width="760" height="36" rx="14" fill="#161b22"/>
+  <rect y="22" width="760" height="14" fill="#161b22"/>
+  <circle cx="22" cy="18" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="18" r="6" fill="#27c93f"/>
+  <text x="380" y="22" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">vpsbench — Linux VPS, Steal % &amp; Docker/SSH Inspector</text>
+
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13">
+    <text x="24" y="66" fill="#7ee787">$ npx github:lostprotocol212/vpsbench --price 96</text>
+    <text x="24" y="96" fill="#58a6ff">Host        :</text><text x="148" y="96" fill="#e6edf3">linux/x64 (8 vCPU · 16 GB ECC RAM)</text>
+    <text x="24" y="118" fill="#58a6ff">Single-Core :</text><text x="148" y="118" fill="#7ee787">394,812 ops/s  [A+ High-tick game &amp; API ready]</text>
+    <text x="24" y="140" fill="#58a6ff">Multi-Core  :</text><text x="148" y="140" fill="#e6edf3">2,914,500 ops/s</text>
+    <text x="24" y="162" fill="#58a6ff">Disk I/O    :</text><text x="148" y="162" fill="#e6edf3">1,420 MB/s write · 0.42 ms fsync (2,380 4K IOPS)</text>
+    <text x="24" y="184" fill="#58a6ff">CPU Steal   :</text><text x="148" y="184" fill="#7ee787">Clean (0.04% steal — zero noisy-neighbor throttling)</text>
+    <text x="24" y="206" fill="#58a6ff">TCP RTT     :</text><text x="148" y="206" fill="#e6edf3">1.1.1.1: 2.1ms   github.com: 14.3ms   serversareup.com: 4.8ms</text>
+
+    <text x="24" y="242" fill="#d2a8ff">Security &amp; Host Hygiene:</text>
+    <text x="36" y="264" fill="#7ee787">[PASS]</text><text x="96" y="264" fill="#c9d1d9">Memory Headroom: 24% allocated (12.1 GB free)</text>
+    <text x="36" y="284" fill="#7ee787">[PASS]</text><text x="96" y="284" fill="#c9d1d9">SSH Posture: PermitRootLogin=prohibit-password, PasswordAuth=no</text>
+    <text x="36" y="304" fill="#f0883e">[WARN]</text><text x="96" y="304" fill="#c9d1d9">Docker 0.0.0.0 Port Exposure: 1 container bypasses UFW via iptables</text>
+
+    <text x="24" y="340" fill="#79c0ff">Cloud Price-Performance Reference (16 GB RAM / 8 vCPU):</text>
+    <text x="36" y="362" fill="#8b949e">DigitalOcean / Vultr / Linode avg : $96/mo ($6.00/GB RAM)</text>
+    <text x="36" y="382" fill="#7ee787">Matched Reference (linux-pro)     : $28/mo ($1.75/GB RAM) — saves $816/yr</text>
+  </g>
+</svg>
