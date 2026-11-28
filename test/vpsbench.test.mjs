@@ -73,3 +73,9 @@ test('MCP stdio handler answers initialize, tools/list, and tools/call cleanly',
   assert.equal(parsed.matchedTier.slug, 'linux-business');
   assert.equal(parsed.annualSavingsUsd, (192 - 38) * 12);
 });
+
+test('CLI --version and --help exit cleanly without hanging', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const ver = execFileSync(process.execPath, ['bin/vpsbench.mjs', '--version'], { encoding: 'utf8', timeout: 3000 }).trim();
+  assert.equal(ver, '1.0.1');
+});

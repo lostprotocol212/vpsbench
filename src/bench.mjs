@@ -148,7 +148,7 @@ export async function runDiskBenchmark({ quick = false } = {}) {
       await fh.sync();
     }
     const fElapsedMs = Math.max(0.1, performance.now() - f0);
-    avgFsyncMs = Math.round((fElapsedMs / fsyncRounds) * 100) / 100;
+    avgFsyncMs = Math.max(0.001, Math.round((fElapsedMs / fsyncRounds) * 1000) / 1000);
     rand4kIops = Math.round((fsyncRounds / (fElapsedMs / 1000)) * 10) / 10;
   } finally {
     await fh?.close().catch(() => {});

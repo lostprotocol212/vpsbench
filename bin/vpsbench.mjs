@@ -8,7 +8,7 @@ import { startMcpStdioServer } from '../src/mcp.mjs';
 const args = process.argv.slice(2);
 
 if (args.includes('--help') || args.includes('-h')) {
-  console.log(`vpsbench v1.0.0 — Zero-dependency Linux VPS, CPU-steal & security benchmark
+  console.log(`vpsbench v1.0.1 — Zero-dependency Linux VPS, CPU-steal & security benchmark
 
 Usage:
   vpsbench [options]
@@ -20,7 +20,13 @@ Options:
   --price <usd>      Compare against your current monthly bill (e.g. --price 48)
   --offline          Skip external network latency & live pricing API calls
   --mcp              Start zero-dependency stdio MCP server for AI coding agents
+  --version, -v      Print version
   --help, -h         Show help`);
+  process.exit(0);
+}
+
+if (args.includes('--version') || args.includes('-v')) {
+  console.log('1.0.1');
   process.exit(0);
 }
 

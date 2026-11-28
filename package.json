@@ -1,6 +1,6 @@
 {
   "name": "vpsbench",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency Linux VPS & game server benchmark, hypervisor CPU-steal detector, Docker/SSH security doctor, and 22-provider $/GB RAM comparator — CLI + MCP server + Agent Skill.",
   "type": "module",
   "license": "MIT",
@@ -29,7 +29,7 @@
   ],
   "scripts": {
     "start": "node bin/vpsbench.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test"
   },
   "keywords": [
     "vps",

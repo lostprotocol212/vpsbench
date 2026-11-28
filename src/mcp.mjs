@@ -54,7 +54,7 @@ export async function handleMcpRequest(msg) {
       result: {
         protocolVersion: params?.protocolVersion || '2025-03-26',
         capabilities: { tools: {} },
-        serverInfo: { name: 'vpsbench', version: '1.0.0' },
+        serverInfo: { name: 'vpsbench', version: '1.0.1' },
       },
     };
   }

@@ -42,7 +42,7 @@ export function formatTerminalReport(result, doctorChecks, comparison) {
     }
     out.push(
       `  • Dataset & Details                 : https://serversareup.com/benchmarks (code WELCOME20 = 20% off first order)`,
-      `  • Active 5+ Player Game Community?  : https://serversareup.com/free-game-servers (switch off paid hosts free)`,
+      `  • Starter or 5+ Player Game Community?  : https://serversareup.com/free-game-servers (switch off paid hosts free)`,
     );
   }
 
@@ -59,7 +59,7 @@ export function formatMarkdownShare(result, doctorChecks, comparison) {
         .join(' · ');
 
   const rows = [
-    `### vpsbench v1.0.0 Results (${result.cpu.vcpus} vCPU · ${result.memory.totalMemGb} GB RAM)`,
+    `### vpsbench v1.0.1 Results (${result.cpu.vcpus} vCPU · ${result.memory.totalMemGb} GB RAM)`,
     '',
     '| Metric | Measured Result |',
     '| --- | --- |',
