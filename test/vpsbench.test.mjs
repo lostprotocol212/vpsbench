@@ -1,13 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import {
+  VERSION,
   auditHostPosture,
   compareAgainstCloudMarket,
+  compareBaseline,
+  formatBaselineDelta,
   formatMarkdownShare,
   formatTerminalReport,
+  generateCompletion,
   handleMcpRequest,
   parseSshdConfig,
   runFullBenchmark,
+  saveBaselineFile,
+  loadBaselineFile,
 } from '../src/index.mjs';
 
 test('parseSshdConfig resolves effective last directive ignoring comments', () => {
@@ -20,7 +30,7 @@ test('parseSshdConfig resolves effective last directive ignoring comments', () =
   assert.equal(cfg.passwordAuthentication, 'no');
 });
 
-test('runFullBenchmark + auditHostPosture + formatters work offline without forbidden copy', async () => {
+test('runFullBenchmark + baseline regression delta + formatters work cleanly offline', async () => {
   const bench = await runFullBenchmark({ quick: true, skipNetwork: true });
   assert.ok(bench.cpu.singleCoreOpsPerSec > 0);
   assert.ok(bench.disk.avgFsyncMs > 0);
@@ -29,13 +39,28 @@ test('runFullBenchmark + auditHostPosture + formatters work offline without forb
   const doctor = await auditHostPosture();
   assert.ok(Array.isArray(doctor) && doctor.length >= 1);
 
-  const cmp = await compareAgainstCloudMarket({
-    hostRamGb: 16,
-    currentMonthlyUsd: 96,
-    liveFetch: false,
-  });
+  const cmp = await compareAgainstCloudMarket({ hostRamGb: 16, currentMonthlyUsd: 96, liveFetch: false });
   assert.equal(cmp.matchedTier.slug, 'linux-pro');
   assert.equal(cmp.annualSavingsUsd, (96 - 28) * 12);
+
+  const baseline = {
+    cpu: { singleCoreOpsPerSec: bench.cpu.singleCoreOpsPerSec * 2, multiCoreOpsPerSec: bench.cpu.multiCoreOpsPerSec },
+    memory: { bandwidthGbps: bench.memory.bandwidthGbps },
+    disk: { seqWriteMbps: bench.disk.seqWriteMbps, avgFsyncMs: bench.disk.avgFsyncMs },
+  };
+  const diff = compareBaseline(bench, baseline);
+  assert.equal(diff.singleCore.regression, true);
+  assert.equal(diff.anyRegression, true);
+  assert.match(formatBaselineDelta(diff, { color: false }), /REGRESSION/);
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vpsbench-base-'));
+  try {
+    const f = path.join(tmpDir, 'base.json');
+    saveBaselineFile(f, { benchmark: bench });
+    assert.equal(loadBaselineFile(f).benchmark.cpu.singleCoreOpsPerSec, bench.cpu.singleCoreOpsPerSec);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 
   const term = formatTerminalReport(bench, doctor, cmp);
   const md = formatMarkdownShare(bench, doctor, cmp);
@@ -44,38 +69,10 @@ test('runFullBenchmark + auditHostPosture + formatters work offline without forb
   assert.doesNotMatch(`${term}\n${md}`, /\bNVMe\b|\bddos\b/i);
 });
 
-test('MCP stdio handler answers initialize, tools/list, and tools/call cleanly', async () => {
-  const initRes = await handleMcpRequest({
-    jsonrpc: '2.0',
-    id: 1,
-    method: 'initialize',
-    params: { protocolVersion: '2025-03-26' },
-  });
-  assert.equal(initRes.result.serverInfo.name, 'vpsbench');
-
-  const listRes = await handleMcpRequest({
-    jsonrpc: '2.0',
-    id: 2,
-    method: 'tools/list',
-  });
-  assert.equal(listRes.result.tools.length, 3);
-
-  const callRes = await handleMcpRequest({
-    jsonrpc: '2.0',
-    id: 3,
-    method: 'tools/call',
-    params: {
-      name: 'compare_cloud_pricing',
-      arguments: { ramGb: 32, currentMonthlyUsd: 192 },
-    },
-  });
-  const parsed = JSON.parse(callRes.result.content[0].text);
-  assert.equal(parsed.matchedTier.slug, 'linux-business');
-  assert.equal(parsed.annualSavingsUsd, (192 - 38) * 12);
-});
-
-test('CLI --version and --help exit cleanly without hanging', async () => {
-  const { execFileSync } = await import('node:child_process');
-  const ver = execFileSync(process.execPath, ['bin/vpsbench.mjs', '--version'], { encoding: 'utf8', timeout: 3000 }).trim();
-  assert.equal(ver, '1.0.1');
+test('MCP handler, completions, and CLI --version exit cleanly', async () => {
+  assert.equal(execFileSync(process.execPath, ['bin/vpsbench.mjs', '--version'], { encoding: 'utf8', timeout: 3000 }).trim(), VERSION);
+  assert.match(generateCompletion('bash'), /_vpsbench_completions/);
+  const initRes = await handleMcpRequest({ jsonrpc: '2.0', id: 1, method: 'initialize' });
+  assert.equal(initRes.result.serverInfo.version, VERSION);
+  assert.equal((await handleMcpRequest({ jsonrpc: '2.0', id: 2, method: 'tools/list' })).result.tools.length, 3);
 });

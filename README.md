@@ -1,71 +1,44 @@
 # vpsbench
 
-> ⚡ Zero-dependency Linux VPS & game-server benchmark, CPU-steal detector, Docker/SSH security doctor & 22-provider `$/GB RAM` inspector — **CLI + MCP + Agent Skill**.
+[![CI](https://github.com/lostprotocol212/vpsbench/actions/workflows/ci.yml/badge.svg)](https://github.com/lostprotocol212/vpsbench/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-emerald.svg)](#) [![MCP Ready](https://img.shields.io/badge/MCP-stdio-purple.svg)](#mcp-mode)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node >=20](https://img.shields.io/badge/Node-%3E%3D20-339933.svg)](package.json)
-[![CI](https://github.com/lostprotocol212/vpsbench/actions/workflows/ci.yml/badge.svg)](https://github.com/lostprotocol212/vpsbench/actions)
-[![Cloud VPS Benchmarks](https://serversareup.com/api/badges/cloud-vps)](https://serversareup.com/benchmarks)
+Zero-dependency Linux/macOS/Windows VPS & game-server **benchmark**, **`/proc/stat` `%st` CPU-steal detector**, **baseline regression comparator (`--save` / `--baseline`)**, and **Docker/SSH security doctor** with copy-paste Markdown sharing, stdio `--mcp` server, and Agent `SKILL.md`.
 
-<p align="center">
-  <img src="assets/demo.svg" alt="vpsbench terminal demo" width="740" />
-</p>
+![vpsbench preview](assets/demo.svg)
 
-## Quick Start (1 Command, Zero Dependencies)
+---
 
-Run on any Linux, macOS, or Windows server with Node 20+:
+## Architecture
 
-```bash
-npx github:lostprotocol212/vpsbench
+```mermaid
+flowchart LR
+  CLI["vpsbench CLI / --mcp"] --> Bench["CPU (Workers) · RAM · 4K fsync · TCP RTT"]
+  CLI --> Steal["/proc/stat %st Steal Delta"]
+  CLI --> Doctor["SSH · UFW/nftables · Docker 0.0.0.0 Doctor"]
+  Bench & Steal & Doctor --> Delta["--baseline % Regression Delta"]
+  Bench & Steal & Doctor --> Market["22-Provider CC-BY-4.0 $/GB Market Check"]
 ```
 
-Generate a copy-paste Markdown scorecard for Reddit / LowEndTalk / GitHub + savings estimate against your current host bill:
+---
+
+## Quickstart (Zero Install)
 
 ```bash
-npx github:lostprotocol212/vpsbench --price 96 --share
+# Run full benchmark, CPU steal check, security hygiene & monthly spend check
+npx vpsbench --price 48
+
+# Save a baseline snapshot and compare a new host or resize against it later
+npx vpsbench --quick --offline --save baseline.json
+npx vpsbench --quick --offline --baseline baseline.json
+
+# Emit Reddit / LowEndTalk / Discord Markdown table
+npx vpsbench --quick --share
 ```
 
-Run a fast offline JSON diagnostic:
-
-```bash
-npx github:lostprotocol212/vpsbench --quick --offline --json
-```
-
-## What It Measures
-
-- **Single-Core IPC & Game Tick Grade:** Deterministic mixed crypto/JSON/integer loop predicting Minecraft, FiveM, Rust, and API latency stability.
-- **Multi-Core Scaling:** Cross-core `worker_threads` throughput across all allocated vCPUs.
-- **Memory & Disk `fsync` Latency:** Sequential read/write MB/s plus true 4K random `fsync` latency (crucial for PostgreSQL, SQLite, and world saves), cleaned up automatically on exit.
-- **Hypervisor CPU Steal (`%st`):** Samples Linux `/proc/stat` directly to expose oversold noisy-neighbor virtualization.
-- **Read-Only Host Security Doctor:** Audits `PermitRootLogin`, `PasswordAuthentication`, UFW/nftables status, and whether Docker containers publish `0.0.0.0` ports that bypass UFW.
-- **Live Cloud Price-Performance Comparison:** Checks `$/GB RAM` against the open CC-BY-4.0 [Cloud VPS & AI Pricing Benchmark](https://serversareup.com/benchmarks) (with embedded offline fallback).
-
-## Use From AI Coding Agents (Stdio MCP & Agent Skill)
-
-Add `vpsbench` directly to **Claude Code**, **Cursor**, **OpenAI Codex**, or **Gemini CLI**:
+## MCP Mode
 
 ```json
-{
-  "mcpServers": {
-    "vpsbench": {
-      "command": "npx",
-      "args": ["-y", "github:lostprotocol212/vpsbench", "--mcp"]
-    }
-  }
-}
+{ "mcpServers": { "vpsbench": { "command": "npx", "args": ["vpsbench@1.2.0", "--mcp"] } } }
 ```
 
-Exposed MCP tools:
-- `run_vps_benchmark`
-- `audit_host_posture`
-- `compare_cloud_pricing`
-
-Or install the Agent Skill from [`skills/vpsbench/SKILL.md`](skills/vpsbench/SKILL.md).
-
-## Free Hosting for Active 5+ Player Game Communities
-
-Running an active multiplayer community with **5+ concurrent players online** on an overpriced host? [Servers Are Up](https://serversareup.com/free-game-servers) sponsors free migrations onto US Dell PowerEdge R940 hardware (`$1.19–$1.75/GB RAM` value, default-closed firewalls, player reporting, and Discord integration). Smaller teams can take **20% off** first-time orders with promo code `WELCOME20`.
-
-## Contributing & License
-
-Pull requests welcome via [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under [MIT](LICENSE).
+Open CC-BY-4.0 dataset & methodology: [serversareup.com/benchmarks](https://serversareup.com/benchmarks). Eligible starter & active game communities can migrate off throttled hosts free on [serversareup.com/free-game-servers](https://serversareup.com/free-game-servers).

@@ -1,0 +1,5 @@
+# vpsbench v1.2.0
+
+Zero-dependency Linux/Cloud VPS benchmark, %st CPU steal detector, Docker/SSH security doctor, and baseline delta comparator.
+- CLI: vpsbench [--quick] [--price 48] [--save base.json | --baseline base.json] [--share] [--json]
+- MCP: vpsbench --mcp

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lostprotocol212/vpsbench",
+  "title": "vpsbench Host Benchmark & Security MCP",
+  "description": "Run single-core IPC, memory bandwidth, fsync IOPS, %st CPU steal & Docker/SSH hygiene checks locally.",
+  "version": "1.2.0",
+  "websiteUrl": "https://serversareup.com/benchmarks",
+  "repository": {
+    "url": "https://github.com/lostprotocol212/vpsbench",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "vpsbench",
+      "version": "1.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--mcp",
+          "description": "Run vpsbench as stdio MCP server"
+        }
+      ]
+    }
+  ]
+}

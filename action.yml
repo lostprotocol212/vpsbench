@@ -1,0 +1,15 @@
+name: 'vpsbench Host Benchmark & Security Doctor'
+description: 'Run zero-dependency single-core IPC, memory bandwidth, disk fsync & host posture checks in CI'
+inputs:
+  quick:
+    description: 'Run ~1s fast pass'
+    required: false
+    default: 'true'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - shell: bash
+      run: node "${{ github.action_path }}/bin/vpsbench.mjs" --quick --offline --json > vpsbench-report.json

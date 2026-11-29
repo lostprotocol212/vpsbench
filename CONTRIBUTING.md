@@ -2,11 +2,20 @@
 
 Thank you for helping improve `vpsbench`!
 
-1. Keep zero runtime npm dependencies so `npx` stays instant everywhere.
-2. Never mutate host configuration in `src/doctor.mjs` — all posture checks must remain strictly read-only.
-3. Run tests before opening a PR:
+## Development Workflow
 
-```bash
-npm test
-node bin/vpsbench.mjs --quick --offline --json
-```
+1. Fork and clone the repository (Node.js >= 20 required).
+2. Run the local verification checks before editing:
+   ```bash
+   npm test
+   ```
+3. Keep runtime dependencies zero unless explicitly discussed in an issue.
+4. Keep documentation, `types/index.d.ts`, CLI help output, and tests synchronized with every behavioral change.
+5. Never commit real credentials, private keys, or non-public host infrastructure details.
+
+## Pull Request Checklist
+
+- [ ] Added or updated unit/integration tests under `test/`
+- [ ] All tests pass (`npm test`) on Node 20+
+- [ ] Public TypeScript definitions (`types/index.d.ts`) match ESM exports
+- [ ] `README.md` and `CHANGELOG.md` updated where user-facing flags or APIs changed

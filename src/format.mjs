@@ -9,7 +9,7 @@ export function formatTerminalReport(result, doctorChecks, comparison) {
   const out = [
     '',
     `╭${line}╮`,
-    `│  vpsbench v1.0.0 — Linux VPS, Steal & Pricing Inspector          │`,
+    `│  vpsbench v1.2.0 — Linux VPS, Steal & Pricing Inspector          │`,
     `╰${line}╯`,
     `Host        : ${result.host.platform}/${result.host.arch} (${result.cpu.vcpus} vCPU · ${result.memory.totalMemGb} GB RAM)`,
     `CPU Model   : ${result.cpu.cpuModel}`,
@@ -59,7 +59,7 @@ export function formatMarkdownShare(result, doctorChecks, comparison) {
         .join(' · ');
 
   const rows = [
-    `### vpsbench v1.0.1 Results (${result.cpu.vcpus} vCPU · ${result.memory.totalMemGb} GB RAM)`,
+    `### vpsbench v1.2.0 Results (${result.cpu.vcpus} vCPU · ${result.memory.totalMemGb} GB RAM)`,
     '',
     '| Metric | Measured Result |',
     '| --- | --- |',

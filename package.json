@@ -1,54 +1,51 @@
 {
   "name": "vpsbench",
-  "version": "1.0.1",
-  "description": "Zero-dependency Linux VPS & game server benchmark, hypervisor CPU-steal detector, Docker/SSH security doctor, and 22-provider $/GB RAM comparator — CLI + MCP server + Agent Skill.",
+  "version": "1.2.0",
+  "description": "Zero-dependency Linux VPS & game server benchmark, hypervisor %st CPU-steal detector, baseline regression comparator & Docker/SSH security doctor (CLI + MCP + Skill)",
   "type": "module",
-  "license": "MIT",
-  "author": "Servers Are Up <support@serversareup.com>",
-  "homepage": "https://serversareup.com/benchmarks",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/lostprotocol212/vpsbench.git"
-  },
-  "bugs": {
-    "url": "https://github.com/lostprotocol212/vpsbench/issues"
+  "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
   },
   "bin": {
     "vpsbench": "./bin/vpsbench.mjs"
   },
-  "exports": {
-    ".": "./src/index.mjs"
-  },
   "files": [
     "bin",
     "src",
+    "types",
     "skills",
-    "assets",
+    "server.json",
     "README.md",
     "LICENSE"
   ],
+  "sideEffects": false,
   "scripts": {
-    "start": "node bin/vpsbench.mjs",
     "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "keywords": [
     "vps",
     "benchmark",
-    "linux",
-    "cloud",
     "cpu-steal",
-    "devops",
+    "fsync",
+    "linux",
     "sysadmin",
     "docker",
-    "ssh",
-    "security-audit",
+    "minecraft",
     "game-server",
     "mcp",
-    "mcp-server",
-    "agent-skill",
-    "pricing"
+    "sarif"
   ],
-  "engines": {
-    "node": ">=20"
-  }
+  "license": "MIT",
+  "repository": "github:lostprotocol212/vpsbench",
+  "homepage": "https://serversareup.com/benchmarks",
+  "mcpName": "io.github.lostprotocol212/vpsbench"
 }
